@@ -8,7 +8,7 @@ df=pd.read_csv("groceriesDataset.csv")
 
 df.shape
 
-display(df)
+print(df)
 
 df["Item(s)"].value_counts()
 
@@ -23,31 +23,32 @@ df["Item(s)"].value_counts()
 df.isnull().sum() # No. of cells that are blank in respective columns
 
 #Drop all rows that have less than 5 Non-Null values
+
 df.dropna(thresh=5, inplace=True)
 
-display(df)
+print(df)
 
-df.isnull().sum() # No. of cells that are blank in respective columns
+# Check missing values
+print(df.isnull().sum())
 
-4734-1005 # Find difference in coloumns (range)
+# Drop columns having less than 3729 non-null values
+df.dropna(thresh=3729, axis=1, inplace=True)
 
-df.dropna(thresh=3729, inplace=True, axis=1) # Drop all coloumns that have less than 3729 non-Nan Values.
+# Check missing values
+print(df.isnull().sum())
 
-df
+# Forward fill missing values (maximum 3 consecutive values)
+df = df.ffill(limit=3)
 
-df.isnull().sum()
+print(df)
 
-df=df.fillna(method="ffill", limit=3)
+# Backward fill missing values (maximum 3 consecutive values)
+df = df.bfill(limit=3)
 
-df
+# Check missing values again
+print(df.isnull().sum())
 
-df=df.fillna(method="bfill", limit=3)
-
-df.isnull().sum()
-
-df
-
-display(df)
+print(df)
 
 
 df.drop(["Item(s)"],axis=1, inplace=True) #Remove first column from dataset
@@ -55,7 +56,7 @@ df.drop(["Item(s)"],axis=1, inplace=True) #Remove first column from dataset
 df1=df.values.tolist() #Convert the DataFrame df into a list of lists, 
 #where each inner list represents a row from the DataFrame, and assign this result to df1."
 
-display(df1)
+print(df1)
 
 itemsets,rules = apriori(df1, min_support=0.02, min_confidence=0.05)
 
