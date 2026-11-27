@@ -86,6 +86,7 @@ check
 items.value_counts().head(10).plot(kind="bar")
 plt.xlabel("Top 10 frequent itemsets")
 plt.ylabel("Frequency")
+plt.show()
 
 np.random.seed(42)
 
